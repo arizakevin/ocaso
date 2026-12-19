@@ -52,4 +52,4 @@ If Ocaso helps you, star this repository, [sponsor me on GitHub](https://github.
 
 ## License
 
-The code is under the [MIT License](LICENSE). Dark Reader's engine and site fixes keep their own MIT licence. The Ocaso name and icon are not included.
+The code is under the [MIT License](LICENSE). Dark Reader's engine and site fixes keep their own MIT licence. See [NOTICE](NOTICE). The Ocaso name and icon are not included.
