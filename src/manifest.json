@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "Ocaso",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Dark mode for every website.",
     "icons": {
         "48": "icons/icon-48.png",
@@ -48,16 +48,6 @@
     ],
     "permissions": ["storage", "tabs"],
     "host_permissions": ["*://*/*"],
-    "commands": {
-        "toggle": {
-            "suggested_key": {"default": "Alt+Shift+D"},
-            "description": "Turn Ocaso on or off"
-        },
-        "toggle-site": {
-            "suggested_key": {"default": "Alt+Shift+A"},
-            "description": "Darken or leave the current site"
-        }
-    },
     "content_security_policy": {
         "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src *"
     }

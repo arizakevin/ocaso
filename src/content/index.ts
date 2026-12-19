@@ -11,7 +11,7 @@ import {combineFixes, findRelevantFix} from '../../upstream/src/inject/dynamic-t
 import {readResponseAsDataURL} from '../../upstream/src/utils/network';
 import {GENERIC_FIX_KEY} from '../shared/messages';
 import type {FetchRequest, FetchResponse, SiteInfo, SiteInfoRequest, StateRequest, StateResponse} from '../shared/messages';
-import {SETTINGS_KEYS, normalise, pageState} from '../shared/settings';
+import {SETTINGS_KEYS, isListed, loadSettings, normalise, pageState, saveSettings, withSite, withoutSite} from '../shared/settings';
 import type {PageState, Settings} from '../shared/settings';
 
 const SITE_INFO_CACHE_KEY = '__ocaso__siteInfo';
@@ -258,7 +258,38 @@ function apply(): void {
 
 // --- Start -----------------------------------------------------------------
 
+// The two shortcuts. Safari does not run the manifest's "commands" for these keys, so the page listens
+// for them itself: Option-Shift-D turns Ocaso on or off, Option-Shift-A does it for this site.
+function listenForShortcuts(): void {
+    window.addEventListener('keydown', async (e) => {
+        if (!e.altKey || !e.shiftKey || e.metaKey || e.ctrlKey || e.repeat || (e.code !== 'KeyD' && e.code !== 'KeyA')) {
+            return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+            const settings = await loadSettings();
+            if (e.code === 'KeyD') {
+                await saveSettings({enabled: !settings.enabled});
+                return;
+            }
+            const url = getTopURL();
+            if (isListed(url, settings.disabledFor)) {
+                await saveSettings({disabledFor: withoutSite(url, settings.disabledFor)});
+            } else {
+                await saveSettings({
+                    disabledFor: withSite(url, settings.disabledFor),
+                    enabledFor: withoutSite(url, settings.enabledFor),
+                });
+            }
+        } catch {
+            // The extension was reloaded under this page; the next page load picks it up.
+        }
+    }, true);
+}
+
 async function start(): Promise<void> {
+    listenForShortcuts();
     if (!(document.documentElement instanceof HTMLHtmlElement)) {
         return; // XML, SVG and similar documents.
     }
