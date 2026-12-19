@@ -117,6 +117,12 @@ $('open-settings').addEventListener('click', () => {
     window.close();
 });
 
+$('open-about').addEventListener('click', () => {
+    flush();
+    chrome.tabs.create({url: chrome.runtime.getURL('options/index.html#about')});
+    window.close();
+});
+
 async function readTab(): Promise<void> {
     try {
         const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
