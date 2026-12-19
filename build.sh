@@ -18,7 +18,21 @@ install_app() {   # $1: the Ocaso.app to put in /Applications
   cp -R "$1" /Applications/
   $LSREGISTER -u "$1" >/dev/null 2>&1 || true
   $LSREGISTER -f /Applications/Ocaso.app
-  pluginkit -a "/Applications/Ocaso.app/Contents/PlugIns/Ocaso Extension.appex" || true
+  # Deleting the old copy makes macOS drop the extension a moment later, which can land after the new
+  # copy is registered and leave Safari without it. So register again until it holds.
+  local appex="/Applications/Ocaso.app/Contents/PlugIns/Ocaso Extension.appex" held=0
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    if pluginkit -m -i com.chelonelabs.ocaso.Extension 2>/dev/null | grep -q ocaso; then
+      held=$((held + 1))
+      [ "$held" -ge 4 ] && break
+    else
+      held=0
+      $LSREGISTER -f -R /Applications/Ocaso.app
+      pluginkit -a "$appex" || true
+    fi
+    sleep 2
+  done
+  [ "$held" -ge 4 ] || echo "Warning: macOS has not registered the extension. Open Ocaso.app once."
 }
 
 if [[ "$MODE" == "install-release" ]]; then
