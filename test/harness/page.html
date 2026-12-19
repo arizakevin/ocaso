@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Harness page</title>
+    <link rel="stylesheet" href="page.css">
+    <style>
+        .card { background: #ffffff; color: #222222; border: 1px solid #dddddd; padding: 16px; }
+    </style>
+    <!-- Same order as in the extension: stub (stands in for Safari), background, then the content script. -->
+    <script src="stub.js"></script>
+    <script src="/ext/background.js"></script>
+    <script src="/ext/content.js"></script>
+</head>
+<body>
+    <h1>A light page</h1>
+    <p class="card">White card with dark text.</p>
+    <p class="linked">Styled by a linked stylesheet.</p>
+    <p id="late">Styled by a rule that page JavaScript adds later.</p>
+    <p style="background: #fafafa; color: #333">Inline styles.</p>
+    <script>
+        setTimeout(() => {
+            const style = document.createElement('style');
+            document.head.append(style);
+            style.sheet.insertRule('#late { background: #eef3ff; color: #102040; }');
+        }, 300);
+    </script>
+</body>
+</html>

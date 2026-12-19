@@ -1,0 +1,26 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ES2015",
+        "moduleResolution": "node",
+        "baseUrl": "./upstream/src",
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "types": ["chrome"],
+        "typeRoots": ["./upstream/node_modules/@types"],
+        "allowJs": true,
+        "noImplicitAny": true,
+        "noUnusedLocals": true,
+        "strictNullChecks": true,
+        "strictPropertyInitialization": false,
+        "resolveJsonModule": true,
+        "ignoreDeprecations": "6.0",
+        "jsx": "react",
+        "jsxFactory": "m",
+        "noEmit": true,
+        "skipLibCheck": true,
+        "paths": {
+            "@plus/*": ["./stubs/*"]
+        }
+    },
+    "include": ["src/**/*.ts", "upstream/src/definitions.d.ts"]
+}

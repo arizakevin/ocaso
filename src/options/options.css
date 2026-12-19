@@ -1,0 +1,113 @@
+body {
+    background: Canvas;
+    -webkit-user-select: auto;
+    user-select: auto;
+}
+
+main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 20px;
+}
+
+h2 {
+    font-size: 14px;
+    margin: 0 0 4px;
+}
+
+section {
+    margin-bottom: 26px;
+}
+
+section > p {
+    margin: 0 0 10px;
+    font-size: 12px;
+}
+
+.add {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.add input {
+    flex: 1;
+    font: inherit;
+    padding: 4px 8px;
+    border: 1px solid var(--track);
+    border-radius: 6px;
+    background: Field;
+    color: FieldText;
+}
+
+button:not(.link) {
+    font: inherit;
+    padding: 4px 12px;
+    border: 1px solid var(--track);
+    border-radius: 6px;
+    background: var(--fill);
+    color: var(--text);
+    cursor: pointer;
+}
+
+button:not(.link):hover {
+    background: color-mix(in srgb, CanvasText 10%, transparent);
+}
+
+.sites {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--separator);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sites:empty::after {
+    content: 'None';
+    display: block;
+    padding: 8px 10px;
+    color: var(--secondary);
+}
+
+.sites li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+}
+
+.sites li + li {
+    border-top: 1px solid var(--separator);
+}
+
+.sites li span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.check {
+    margin-bottom: 6px;
+}
+
+.check input {
+    margin: 0;
+}
+
+#status:empty {
+    display: none;
+}
+
+footer {
+    font-size: 11px;
+}
+
+a {
+    color: var(--accent);
+}
