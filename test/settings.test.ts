@@ -61,7 +61,7 @@ test('Dark Reader export import', () => {
 
     // Old format: one list.
     assert.deepEqual(fromDarkReaderExport({enabled: true, siteList: ['old.example.com'], applyToListedOnly: false}).disabledFor, ['old.example.com']);
-    // A Nightglade export round-trips.
+    // A Ocaso export round-trips.
     const own = normalise({brightness: 120, followSystem: true, disabledFor: ['x.com']});
     assert.deepEqual(fromDarkReaderExport(JSON.parse(JSON.stringify(own))), own);
     assert.throws(() => fromDarkReaderExport({hello: 1}));

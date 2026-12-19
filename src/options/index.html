@@ -3,17 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="color-scheme" content="light dark">
-    <title>Nightglade settings</title>
+    <title>Ocaso settings</title>
     <link rel="stylesheet" href="../ui.css">
     <link rel="stylesheet" href="options.css">
 </head>
 <body>
     <main>
-        <h1>Nightglade</h1>
+        <h1>Ocaso</h1>
 
         <section>
             <h2>Sites that stay light</h2>
-            <p class="secondary">Nightglade never darkens these. Turning off “Darken this site” in the toolbar adds a site here.</p>
+            <p class="secondary">Ocaso never darkens these. Turning off “Darken this site” in the toolbar adds a site here.</p>
             <form class="add" data-list="disabledFor">
                 <input type="text" name="pattern" placeholder="example.com" aria-label="Site to keep light" autocomplete="off" spellcheck="false">
                 <button type="submit">Add</button>
@@ -23,7 +23,7 @@
 
         <section>
             <h2>Sites that are always darkened</h2>
-            <p class="secondary">For sites Nightglade wrongly takes for dark already.</p>
+            <p class="secondary">For sites Ocaso wrongly takes for dark already.</p>
             <form class="add" data-list="enabledFor">
                 <input type="text" name="pattern" placeholder="example.com" aria-label="Site to always darken" autocomplete="off" spellcheck="false">
                 <button type="submit">Add</button>
@@ -41,12 +41,12 @@
                 <input id="followSystem" type="checkbox">
                 <span>Only darken when macOS is in Dark Mode</span>
             </label>
-            <p class="secondary">Shortcuts: ⌥⇧D turns Nightglade on or off, ⌥⇧A does the same for the current site.</p>
+            <p class="secondary">Shortcuts: ⌥⇧D turns Ocaso on or off, ⌥⇧A does the same for the current site.</p>
         </section>
 
         <section>
             <h2>Import and export</h2>
-            <p class="secondary">Import reads a Nightglade export or a Dark Reader settings file (its site lists, brightness, contrast, sepia and grayscale). It replaces the settings above.</p>
+            <p class="secondary">Import reads a Ocaso export or a Dark Reader settings file (its site lists, brightness, contrast, sepia and grayscale). It replaces the settings above.</p>
             <div class="row">
                 <button id="import" type="button">Import…</button>
                 <button id="export" type="button">Export</button>
@@ -57,7 +57,7 @@
 
         <footer class="secondary">
             Uses the theme engine of <a href="https://github.com/darkreader/darkreader" target="_blank" rel="noreferrer">Dark Reader</a> (MIT licence).
-            Nightglade is a separate project and is not affiliated with Dark Reader.
+            Ocaso is a separate project and is not affiliated with Dark Reader.
         </footer>
     </main>
     <script src="index.js"></script>

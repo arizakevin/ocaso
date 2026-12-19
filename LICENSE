@@ -22,9 +22,9 @@ SOFTWARE.
 
 ---
 
-Nightglade includes the theme engine and site configuration files of Dark
+Ocaso includes the theme engine and site configuration files of Dark
 Reader (https://github.com/darkreader/darkreader), in the upstream/ submodule
 and bundled into the built extension. Dark Reader is under the MIT License,
 Copyright (c) Dark Reader Ltd.; its licence text is in upstream/LICENSE and is
-shipped in the extension as LICENSE-darkreader.txt. Nightglade is a separate
+shipped in the extension as LICENSE-darkreader.txt. Ocaso is a separate
 project and is not affiliated with or endorsed by Dark Reader.

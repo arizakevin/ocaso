@@ -14,8 +14,8 @@ import type {FetchRequest, FetchResponse, SiteInfo, SiteInfoRequest, StateReques
 import {SETTINGS_KEYS, normalise, pageState} from '../shared/settings';
 import type {PageState, Settings} from '../shared/settings';
 
-const SITE_INFO_CACHE_KEY = '__nightglade__siteInfo';
-const PROXY_EVENT = '__nightglade__proxy';
+const SITE_INFO_CACHE_KEY = '__ocaso__siteInfo';
+const PROXY_EVENT = '__ocaso__proxy';
 
 const isTopFrame = (() => {
     try {

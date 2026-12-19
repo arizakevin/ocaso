@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "icons"
-APP = ROOT / "xcode" / "Nightglade" / "Nightglade"
+APP = ROOT / "xcode" / "Ocaso" / "Ocaso"
 S = 1024   # design units
 K = 2      # everything is drawn K times larger, then scaled down
 

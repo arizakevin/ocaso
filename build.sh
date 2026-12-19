@@ -1,7 +1,7 @@
 #!/bin/zsh
-# Builds Nightglade: the web extension (dist/) and the Safari app that carries it.
+# Builds Ocaso: the web extension (dist/) and the Safari app that carries it.
 #   ./build.sh            build only
-#   ./build.sh install    build, then replace /Applications/Nightglade.app
+#   ./build.sh install    build, then replace /Applications/Ocaso.app
 #   ./build.sh update     pull the latest Dark Reader engine and site fixes first, then build and install
 #   ./build.sh test       run the unit tests
 set -euo pipefail
@@ -34,25 +34,25 @@ node tools/bundle.mjs
 # 2. The Safari app. The Xcode project references the files in dist/.
 rm -rf build
 xcodebuild -quiet \
-  -project xcode/Nightglade/Nightglade.xcodeproj \
-  -scheme Nightglade -configuration Release \
+  -project xcode/Ocaso/Ocaso.xcodeproj \
+  -scheme Ocaso -configuration Release \
   -derivedDataPath build/dd \
   DEVELOPMENT_TEAM=$TEAM CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Development" \
   PROVISIONING_PROFILE_SPECIFIER="" \
   build
-APP=build/dd/Build/Products/Release/Nightglade.app
+APP=build/dd/Build/Products/Release/Ocaso.app
 echo "Built $APP"
 
 if [[ "$MODE" == "install" ]]; then
-  pkill -x Nightglade 2>/dev/null || true
-  rm -rf /Applications/Nightglade.app
+  pkill -x Ocaso 2>/dev/null || true
+  rm -rf /Applications/Ocaso.app
   cp -R "$APP" /Applications/
   # Drop the build copy so Safari and Launch Services only see the installed one.
   $LSREGISTER -u "$APP" >/dev/null 2>&1 || true
   rm -rf build
-  $LSREGISTER -f /Applications/Nightglade.app
-  pluginkit -a "/Applications/Nightglade.app/Contents/PlugIns/Nightglade Extension.appex" || true
-  echo "Installed /Applications/Nightglade.app. Turn it on in Safari → Settings → Extensions."
+  $LSREGISTER -f /Applications/Ocaso.app
+  pluginkit -a "/Applications/Ocaso.app/Contents/PlugIns/Ocaso Extension.appex" || true
+  echo "Installed /Applications/Ocaso.app. Turn it on in Safari → Settings → Extensions."
 else
   # A build-only run leaves no second copy of the app behind.
   $LSREGISTER -u "$APP" >/dev/null 2>&1 || true

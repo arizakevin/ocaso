@@ -1,6 +1,6 @@
 //
 //  SafariWebExtensionHandler.swift
-//  Nightglade Extension
+//  Ocaso Extension
 //
 //  Created by Kevin Ariza on 19/12/26.
 //

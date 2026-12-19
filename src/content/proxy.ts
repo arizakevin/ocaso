@@ -17,7 +17,7 @@ const inIsolatedWorld = (() => {
 
 if (!inIsolatedWorld) {
     let injected = false;
-    document.addEventListener('__nightglade__proxy', (e) => {
+    document.addEventListener('__ocaso__proxy', (e) => {
         if (injected) {
             return;
         }

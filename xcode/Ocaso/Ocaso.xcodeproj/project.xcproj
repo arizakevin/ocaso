@@ -13,15 +13,15 @@
   "files": [
     {
       "kind": "group",
-      "path": "Nightglade",
+      "path": "Ocaso",
       "children": [
-        { "path": "AppDelegate.swift", "target-membership": [ "Nightglade/compile-sources" ] },
-        { "path": "ViewController.swift", "target-membership": [ "Nightglade/compile-sources" ] },
+        { "path": "AppDelegate.swift", "target-membership": [ "Ocaso/compile-sources" ] },
+        { "path": "ViewController.swift", "target-membership": [ "Ocaso/compile-sources" ] },
         {
           "kind": "variant-group",
           "name": "Main.storyboard",
           "target-membership": [
-            "Nightglade/resources",
+            "Ocaso/resources",
           ],
           "children": [
             {
@@ -29,7 +29,7 @@
             },
           ],
         },
-        { "path": "Assets.xcassets", "target-membership": [ "Nightglade/resources" ] },
+        { "path": "Assets.xcassets", "target-membership": [ "Ocaso/resources" ] },
         { "path": "Info.plist" },
         {
           "kind": "group",
@@ -39,7 +39,7 @@
               "kind": "variant-group",
               "name": "Main.html",
               "target-membership": [
-                "Nightglade/resources",
+                "Ocaso/resources",
               ],
               "children": [
                 {
@@ -47,53 +47,53 @@
                 },
               ],
             },
-            { "path": "Icon.png", "target-membership": [ "Nightglade/resources" ] },
-            { "path": "Style.css", "target-membership": [ "Nightglade/resources" ] },
-            { "path": "Script.js", "target-membership": [ "Nightglade/resources" ] },
+            { "path": "Icon.png", "target-membership": [ "Ocaso/resources" ] },
+            { "path": "Style.css", "target-membership": [ "Ocaso/resources" ] },
+            { "path": "Script.js", "target-membership": [ "Ocaso/resources" ] },
           ],
         },
       ],
     }, {
       "kind": "group",
-      "path": "Nightglade Extension",
+      "path": "Ocaso Extension",
       "children": [
         {
           "kind": "group",
-          "path": "<PROJECT>/Nightglade Extension",
+          "path": "<PROJECT>/Ocaso Extension",
           "name": "Resources",
           "children": [
-            { "path": "../../../dist/options", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/proxy.js", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/popup", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/background.js", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/config", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/ui.css", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/icons", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/manifest.json", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/content.js", "target-membership": [ "Nightglade Extension/resources" ] },
-            { "path": "../../../dist/LICENSE-darkreader.txt", "target-membership": [ "Nightglade Extension/resources" ] },
+            { "path": "../../../dist/options", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/proxy.js", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/popup", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/background.js", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/config", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/ui.css", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/icons", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/manifest.json", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/content.js", "target-membership": [ "Ocaso Extension/resources" ] },
+            { "path": "../../../dist/LICENSE-darkreader.txt", "target-membership": [ "Ocaso Extension/resources" ] },
           ],
         },
-        { "path": "SafariWebExtensionHandler.swift", "target-membership": [ "Nightglade Extension/compile-sources" ] },
+        { "path": "SafariWebExtensionHandler.swift", "target-membership": [ "Ocaso Extension/compile-sources" ] },
         { "path": "Info.plist" },
       ],
     }, {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/Nightglade.app", "id": "0A8C95F130D653DC00A9548F", "type": "wrapper.application", "index": false },
-        { "path": "<PRODUCTS>/Nightglade Extension.appex", "id": "0A8C960C30D653DE00A9548F", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Nightglade/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/Ocaso.app", "id": "0A8C95F130D653DC00A9548F", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/Ocaso Extension.appex", "id": "0A8C960C30D653DE00A9548F", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Ocaso/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
   "targets": [
     {
-      "name": "Nightglade",
+      "name": "Ocaso",
       "id": "0A8C95F030D653DC00A9548F",
-      "product": "Products/Nightglade.app",
+      "product": "Products/Ocaso.app",
       "product-type": "application",
       "dependencies": [
-        "Nightglade Extension",
+        "Ocaso Extension",
       ],
       "build-phases": [
         "compile-sources",
@@ -116,8 +116,8 @@
         "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "Nightglade/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "Nightglade",
+        "INFOPLIST_FILE": "Ocaso/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Ocaso",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
         "INFOPLIST_KEY_NSMainStoryboardFile": "Main",
         "INFOPLIST_KEY_NSPrincipalClass": "NSApplication",
@@ -133,7 +133,7 @@
           "-framework",
           "WebKit",
         ],
-        "PRODUCT_BUNDLE_IDENTIFIER": "local.nightglade.app",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.chelonelabs.ocaso",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "REGISTER_APP_GROUPS": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
@@ -144,9 +144,9 @@
         "SWIFT_VERSION": "5.0",
       },
     }, {
-      "name": "Nightglade Extension",
+      "name": "Ocaso Extension",
       "id": "0A8C960B30D653DE00A9548F",
-      "product": "Products/Nightglade Extension.appex",
+      "product": "Products/Ocaso Extension.appex",
       "product-type": "app-extension",
       "build-phases": [
         "compile-sources",
@@ -160,8 +160,8 @@
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "Nightglade Extension/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "Nightglade Extension",
+        "INFOPLIST_FILE": "Ocaso Extension/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Ocaso Extension",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
@@ -174,7 +174,7 @@
           "-framework",
           "SafariServices",
         ],
-        "PRODUCT_BUNDLE_IDENTIFIER": "local.nightglade.app.Extension",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.chelonelabs.ocaso.Extension",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "SKIP_INSTALL": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",

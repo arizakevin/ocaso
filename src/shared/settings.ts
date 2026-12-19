@@ -165,19 +165,19 @@ export function pageState(settings: Settings, topURL: string, facts: PageFacts):
 
 /**
  * Reads a Dark Reader settings export (Settings → Advanced → Export settings)
- * and keeps the parts Nightglade has: on/off, the site lists and the look.
+ * and keeps the parts Ocaso has: on/off, the site lists and the look.
  */
 export function fromDarkReaderExport(json: unknown): Settings {
     if (!json || typeof json !== 'object') {
         throw new Error('Not a settings file.');
     }
     const dr = json as Record<string, any>;
-    const looksLikeNightglade = 'followSystem' in dr || 'brightness' in dr;
-    if (looksLikeNightglade) {
+    const looksLikeOcaso = 'followSystem' in dr || 'brightness' in dr;
+    if (looksLikeOcaso) {
         return normalise(dr);
     }
     if (!('theme' in dr) && !('disabledFor' in dr) && !('siteList' in dr) && !('enabled' in dr)) {
-        throw new Error('This file has no Dark Reader or Nightglade settings.');
+        throw new Error('This file has no Dark Reader or Ocaso settings.');
     }
     const theme = (dr.theme && typeof dr.theme === 'object') ? dr.theme : {};
     // Old exports: one list, whose meaning depends on applyToListedOnly.

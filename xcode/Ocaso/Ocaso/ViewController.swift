@@ -1,6 +1,6 @@
 //
 //  ViewController.swift
-//  Nightglade
+//  Ocaso
 //
 //  Created by Kevin Ariza on 19/12/26.
 //
@@ -9,7 +9,7 @@ import Cocoa
 import SafariServices
 import WebKit
 
-let extensionBundleIdentifier = "local.nightglade.app.Extension"
+let extensionBundleIdentifier = "com.chelonelabs.ocaso.Extension"
 
 class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHandler {
 
