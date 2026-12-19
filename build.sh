@@ -81,11 +81,13 @@ echo "Built $APP"
 if [[ "$MODE" == "install" ]]; then
   # install_app also drops the build copy's registration, so Safari only sees the installed one.
   install_app "$APP"
+  # Again by full path, right before deleting: the registration loop above can bring the build copy back.
+  $LSREGISTER -u "$PWD/$APP" >/dev/null 2>&1 || true
   rm -rf build
   echo "Installed /Applications/Ocaso.app. Turn it on in Safari → Settings → Extensions."
 else
   # A build-only run leaves no second copy of the app behind.
-  $LSREGISTER -u "$APP" >/dev/null 2>&1 || true
+  $LSREGISTER -u "$PWD/$APP" >/dev/null 2>&1 || true
   rm -rf build
   echo "Build OK (build copy removed; use ./build.sh install to install)."
 fi
