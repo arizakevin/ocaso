@@ -4,6 +4,7 @@
 import type {StateRequest, StateResponse} from '../shared/messages';
 import {LOOK_DEFAULTS, isListed, loadSettings, saveSettings, sitePattern, withSite, withoutSite} from '../shared/settings';
 import type {PageState, Settings} from '../shared/settings';
+import {availableUpdate} from '../shared/update';
 
 type LookKey = keyof typeof LOOK_DEFAULTS;
 const LOOK_KEYS = Object.keys(LOOK_DEFAULTS) as LookKey[];
@@ -115,6 +116,14 @@ $('open-settings').addEventListener('click', () => {
     flush();
     chrome.runtime.openOptionsPage();
     window.close();
+});
+
+// A dot on the link when a newer release exists. It never delays the popup.
+availableUpdate().then((version) => {
+    if (version) {
+        $('open-about').classList.add('has-update');
+        $('open-about').title = `Ocaso ${version} is available`;
+    }
 });
 
 $('open-about').addEventListener('click', () => {

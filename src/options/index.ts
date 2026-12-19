@@ -2,6 +2,7 @@
 // storage.local directly, like the popup.
 import {SETTINGS_KEYS, fromDarkReaderExport, loadSettings, normalise, saveSettings} from '../shared/settings';
 import type {Settings} from '../shared/settings';
+import {CHECK_UPDATES_KEY, availableUpdate, updatesEnabled} from '../shared/update';
 
 type ListKey = 'disabledFor' | 'enabledFor';
 type FlagKey = 'detectDarkTheme' | 'followSystem';
@@ -117,3 +118,24 @@ loadSettings().then((loaded) => {
     settings = loaded;
     render();
 });
+
+// A newer release, for people who installed from the zip.
+const updateNote = $('update');
+const checkUpdates = $<HTMLInputElement>('checkUpdates');
+
+async function showUpdate(): Promise<void> {
+    const version = await availableUpdate();
+    updateNote.hidden = !version;
+    if (version) {
+        $('update-text').textContent = `Ocaso ${version} is available.`;
+    }
+}
+
+updatesEnabled().then((on) => {
+    checkUpdates.checked = on;
+});
+checkUpdates.addEventListener('change', async () => {
+    await chrome.storage.local.set({[CHECK_UPDATES_KEY]: checkUpdates.checked});
+    showUpdate();
+});
+showUpdate();

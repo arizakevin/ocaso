@@ -120,3 +120,14 @@ a {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 6px 16px;
 }
+
+.update {
+    margin: 10px 0;
+    padding: 8px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+}
+
+.updates {
+    margin-top: 14px;
+}

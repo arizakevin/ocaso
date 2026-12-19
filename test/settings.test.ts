@@ -67,3 +67,14 @@ test('Dark Reader export import', () => {
     assert.throws(() => fromDarkReaderExport({hello: 1}));
     assert.throws(() => fromDarkReaderExport(null));
 });
+
+import {isNewer} from '../src/shared/update';
+
+test('isNewer compares dotted versions as numbers', () => {
+    assert.equal(isNewer('1.0.1', '1.0.0'), true);
+    assert.equal(isNewer('1.10.0', '1.9.3'), true);
+    assert.equal(isNewer('v2.0', '1.9.9'), true);
+    assert.equal(isNewer('1.0.0', '1.0.0'), false);
+    assert.equal(isNewer('1.0', '1.0.0'), false);
+    assert.equal(isNewer('0.9.9', '1.0.0'), false);
+});
