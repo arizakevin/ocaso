@@ -96,6 +96,7 @@ unzip -q "$ZIP" -d "$CHECK"
 codesign --verify --deep --strict "$CHECK/Ocaso.app"
 xcrun stapler validate -q "$CHECK/Ocaso.app"
 spctl --assess --type execute --verbose=2 "$CHECK/Ocaso.app"
+$LSREGISTER -u "$CHECK/Ocaso.app" >/dev/null 2>&1 || true
 rm -rf "$CHECK"
 
 # Homebrew cask for the tap (github.com/arizakevin/homebrew-tap, Casks/ocaso.rb). Copy it there after
@@ -133,8 +134,11 @@ cask "ocaso" do
 end
 RUBY
 
-# Don't leave build copies registered: Safari should only see the installed app.
-$LSREGISTER -u "$APP" >/dev/null 2>&1 || true
+# Don't leave build copies registered: Safari should only see the installed app. Archiving registers a copy
+# inside build/dd too, and a registered copy that no longer exists hides the extension in Safari.
+find build -name 'Ocaso.app' -type d -prune -print0 | while IFS= read -r -d '' COPY; do
+  $LSREGISTER -u "$COPY" >/dev/null 2>&1 || true
+done
 rm -rf "$ARCHIVE" "$EXPORT" "$OUT/ExportOptions.plist" build/dd
 if (( LOCAL )); then
   echo "Built $ZIP and build/ocaso.rb (not uploaded). Delete build/ when done."

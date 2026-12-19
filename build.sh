@@ -3,6 +3,7 @@
 #   ./build.sh            build only
 #   ./build.sh install    build, then replace /Applications/Ocaso.app
 #   ./build.sh update     pull the latest Dark Reader engine and site fixes first, then build and install
+#   ./build.sh install-release   install the published, notarized release from GitHub instead of building
 #   ./build.sh test       run the unit tests
 set -euo pipefail
 cd "${0:A:h}"
@@ -10,6 +11,26 @@ cd "${0:A:h}"
 TEAM=S6L7V2TJK3   # Chelone Labs, LLC
 MODE="${1:-}"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+
+install_app() {   # $1: the Ocaso.app to put in /Applications
+  pkill -x Ocaso 2>/dev/null || true
+  rm -rf /Applications/Ocaso.app
+  cp -R "$1" /Applications/
+  $LSREGISTER -u "$1" >/dev/null 2>&1 || true
+  $LSREGISTER -f /Applications/Ocaso.app
+  pluginkit -a "/Applications/Ocaso.app/Contents/PlugIns/Ocaso Extension.appex" || true
+}
+
+if [[ "$MODE" == "install-release" ]]; then
+  TMP=$(mktemp -d)
+  curl -fsSL -o "$TMP/Ocaso.zip" https://github.com/arizakevin/ocaso/releases/latest/download/Ocaso.zip
+  unzip -q "$TMP/Ocaso.zip" -d "$TMP"
+  spctl --assess --type execute "$TMP/Ocaso.app"   # refuses anything that isn't notarized
+  install_app "$TMP/Ocaso.app"
+  rm -rf "$TMP"
+  echo "Installed the released /Applications/Ocaso.app ($(defaults read /Applications/Ocaso.app/Contents/Info CFBundleShortVersionString)). Turn it on in Safari → Settings → Extensions."
+  exit 0
+fi
 
 if [[ "$MODE" == "update" ]]; then
   git -C upstream fetch --depth 50 origin main
@@ -44,14 +65,9 @@ APP=build/dd/Build/Products/Release/Ocaso.app
 echo "Built $APP"
 
 if [[ "$MODE" == "install" ]]; then
-  pkill -x Ocaso 2>/dev/null || true
-  rm -rf /Applications/Ocaso.app
-  cp -R "$APP" /Applications/
-  # Drop the build copy so Safari and Launch Services only see the installed one.
-  $LSREGISTER -u "$APP" >/dev/null 2>&1 || true
+  # install_app also drops the build copy's registration, so Safari only sees the installed one.
+  install_app "$APP"
   rm -rf build
-  $LSREGISTER -f /Applications/Ocaso.app
-  pluginkit -a "/Applications/Ocaso.app/Contents/PlugIns/Ocaso Extension.appex" || true
   echo "Installed /Applications/Ocaso.app. Turn it on in Safari → Settings → Extensions."
 else
   # A build-only run leaves no second copy of the app behind.
