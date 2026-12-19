@@ -118,18 +118,12 @@ $('open-settings').addEventListener('click', () => {
     window.close();
 });
 
-// A dot on the link when a newer release exists. It never delays the popup.
+// A dot on the settings link when a newer release exists. It never delays the popup.
 availableUpdate().then((version) => {
     if (version) {
-        $('open-about').classList.add('has-update');
-        $('open-about').title = `Ocaso ${version} is available`;
+        $('open-settings').classList.add('has-update');
+        $('open-settings').title = `Ocaso ${version} is available`;
     }
-});
-
-$('open-about').addEventListener('click', () => {
-    flush();
-    chrome.tabs.create({url: chrome.runtime.getURL('options/index.html#about')});
-    window.close();
 });
 
 async function readTab(): Promise<void> {
